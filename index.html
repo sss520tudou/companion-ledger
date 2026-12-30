@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="陪伴账本">
+<meta name="mobile-web-app-capable" content="yes">
+<title>物品陪伴账本</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#20242c;--muted:#808895;--line:#edf0f3;--accent:#326c59;--accent-soft:#eaf3ee;--warm:#fff4e7;--danger:#b34c43;--shadow:0 8px 28px rgba(24,35,30,.055);--radius:20px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer} .app{max-width:760px;margin:0 auto;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+.top{padding:26px 2px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:800}.brand{font-size:27px;font-weight:850;letter-spacing:-.8px;margin:5px 0 4px}.subtitle{font-size:13px;color:var(--muted)}.round-btn{width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:15px;display:grid;place-items:center;color:#58616c;font-size:18px;box-shadow:0 3px 12px rgba(0,0,0,.025)}
+.view{display:none}.view.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 12px}.section-title{font-size:16px;font-weight:800}.section-note{font-size:12px;color:var(--muted)}.hero{background:linear-gradient(135deg,#244f42,#397461);color:#fff;border-radius:24px;padding:21px 20px 19px;box-shadow:0 12px 28px rgba(41,93,75,.16);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.11);border-radius:50%;right:-65px;top:-92px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 49px rgba(255,255,255,.025)}.hero-label{font-size:12px;color:rgba(255,255,255,.74);position:relative;z-index:1}.hero-value{font-size:37px;font-weight:850;letter-spacing:-1.2px;margin:7px 0 4px;position:relative;z-index:1}.hero-foot{font-size:12px;color:rgba(255,255,255,.77);position:relative;z-index:1}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}.stat{background:var(--card);border-radius:18px;padding:15px 15px 14px;box-shadow:var(--shadow);min-height:91px}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:22px;font-weight:800;letter-spacing:-.5px;margin-top:7px}.stat-small{font-size:11px;color:var(--muted);margin-top:3px}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}.item-list{display:grid;gap:10px}.item{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px;box-shadow:var(--shadow);min-width:0}.photo{width:62px;height:62px;border-radius:15px;background:#f0f3f1;flex:0 0 62px;display:grid;place-items:center;overflow:hidden;color:#8a9a92;font-size:23px}.photo img{width:100%;height:100%;object-fit:cover}.item-main{min-width:0;flex:1}.item-topline{display:flex;gap:8px;align-items:center;min-width:0}.item-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.status{font-size:10px;padding:4px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}.status.ended{background:#f0f1f3;color:#747c87}.item-meta{font-size:11px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item-bottom{display:flex;align-items:baseline;gap:6px;margin-top:7px}.cost{font-size:16px;font-weight:850;color:var(--accent)}.cost-label{font-size:11px;color:var(--muted)}.item-actions{display:flex;flex-direction:column;gap:5px}.mini{border:0;background:#f4f6f5;border-radius:10px;color:#59645f;font-size:11px;padding:7px 9px}.mini.danger{color:var(--danger);background:#fff2f0}
+.primary{border:0;background:var(--accent);color:#fff;padding:13px 17px;border-radius:14px;font-weight:750;box-shadow:0 6px 16px rgba(50,108,89,.17)}.secondary{border:1px solid var(--line);background:#fff;color:#46514b;padding:11px 14px;border-radius:13px;font-weight:650}.text-btn{border:0;background:none;color:var(--accent);font-weight:700;padding:7px}.add-wide{width:100%;margin-top:13px}.empty{padding:32px 16px;text-align:center;background:#fff;border-radius:20px;box-shadow:var(--shadow)}.empty-icon{font-size:34px}.empty-title{font-weight:800;margin-top:10px}.empty-copy{font-size:12px;color:var(--muted);line-height:1.7;margin:7px auto 15px;max-width:270px}
+.toolbar{display:flex;gap:8px;margin:12px 0}.search{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;background:#fff;padding:11px 13px;outline:none;font-size:13px}.filter-row{display:flex;gap:7px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}.filter{border:1px solid var(--line);background:#fff;color:#737c85;border-radius:99px;padding:7px 12px;font-size:12px;white-space:nowrap}.filter.selected{background:var(--accent-soft);border-color:#d7e8de;color:var(--accent);font-weight:750}
+.bottom-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:9px 18px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-top:1px solid rgba(226,231,228,.9);display:flex;justify-content:center}.nav-inner{width:min(100%,540px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nav-btn{border:0;background:transparent;color:#919a94;padding:7px 4px 5px;border-radius:12px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.nav-btn .ico{font-size:19px;line-height:1.2}.nav-btn.active{color:var(--accent);font-weight:800;background:#f0f6f2}
+.rank-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.rank-row:last-child{border-bottom:0}.rank-num{width:25px;height:25px;border-radius:9px;background:#f2f4f3;color:#66736b;display:grid;place-items:center;font-size:12px;font-weight:800}.rank-text{flex:1;min-width:0}.rank-name{font-size:13px;font-weight:750}.rank-sub{font-size:11px;color:var(--muted);margin-top:3px}.rank-cost{font-size:13px;color:var(--accent);font-weight:800;white-space:nowrap}.category-line{display:flex;align-items:center;gap:10px;margin:13px 0}.category-name{font-size:12px;width:56px;color:#5e6870}.bar-wrap{flex:1;background:#f0f2f1;border-radius:99px;height:8px;overflow:hidden}.bar{height:100%;background:#6b9a83;border-radius:99px}.category-amount{font-size:11px;color:#6f7880;width:76px;text-align:right}
+.modal-backdrop{position:fixed;inset:0;background:rgba(23,30,27,.42);z-index:20;display:none;align-items:flex-end;justify-content:center;padding:14px}.modal-backdrop.show{display:flex}.modal{background:#fff;width:min(100%,620px);max-height:92dvh;overflow:auto;border-radius:25px;padding:19px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 18px 60px rgba(0,0,0,.2);animation:rise .2s ease}@keyframes rise{from{transform:translateY(18px);opacity:.7}to{transform:none;opacity:1}}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.modal-title{font-size:19px;font-weight:850}.close{border:0;background:#f2f4f3;border-radius:50%;width:34px;height:34px;font-size:19px;color:#69736e}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:750;color:#4c5751;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid #e5e9e6;background:#fbfcfb;border-radius:12px;padding:12px 12px;outline:none;color:var(--ink);font-size:14px}.field textarea{min-height:72px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#8eb5a0;box-shadow:0 0 0 3px #eaf3ee}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px}.photo-upload{display:flex;align-items:center;gap:12px}.photo-preview{height:66px;width:66px;border-radius:15px;background:#f1f4f2;overflow:hidden;display:grid;place-items:center;color:#829087;font-size:22px}.photo-preview img{width:100%;height:100%;object-fit:cover}.file-label{display:inline-flex;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:12px;font-weight:700}.file-label input{display:none}.form-actions{display:flex;gap:9px;margin-top:18px}.form-actions button{flex:1}.end-field{background:#f7f8f7;border-radius:13px;padding:1px 11px 10px}.danger-zone{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.toast{position:fixed;z-index:40;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,12px);background:#263b32;color:#fff;padding:10px 15px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}.toast.show{opacity:1;transform:translate(-50%,0)}.backup-card{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.backup-card:last-child{border-bottom:0}.backup-icon{width:40px;height:40px;border-radius:13px;background:#eef4f0;display:grid;place-items:center;font-size:18px}.backup-copy{flex:1}.backup-copy b{display:block;font-size:13px}.backup-copy span{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}.footnote{font-size:11px;color:var(--muted);line-height:1.7;margin:14px 2px 0}.hidden{display:none!important}
+@media(min-width:650px){.app{padding-left:24px;padding-right:24px}.top{padding-top:34px}.item-list.grid{grid-template-columns:1fr 1fr}.hero{padding:25px}.hero-value{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div><div class="eyebrow">MY LITTLE COMPANION JOURNAL</div><div class="brand">物品陪伴账本</div><div class="subtitle">记录每件物品，陪你走过的日子。</div></div>
+    <button class="round-btn" id="settingsBtn" aria-label="数据与设置" title="数据与设置">⚙</button>
+  </header>
+
+  <main>
+    <section class="view active" id="view-home">
+      <div class="hero"><div class="hero-label">正在使用的物品 · 每日成本合计</div><div class="hero-value" id="activeDaily">¥0.00</div><div class="hero-foot" id="heroFoot">添加第一件物品，开始记录它的陪伴。</div></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-label">记录物品</div><div class="stat-value" id="totalCount">0 件</div><div class="stat-small" id="countFoot">还没有添加物品</div></div>
+        <div class="stat"><div class="stat-label">累计购买金额</div><div class="stat-value" id="totalSpent">¥0</div><div class="stat-small">所有已记录物品的购买价格</div></div>
+        <div class="stat"><div class="stat-label">正在使用</div><div class="stat-value" id="activeCount">0 件</div><div class="stat-small">每日成本持续更新</div></div>
+        <div class="stat"><div class="stat-label">已结束陪伴</div><div class="stat-value" id="endedCount">0 件</div><div class="stat-small">天数已固定，不再增长</div></div>
+      </div>
+      <div class="section-head"><div class="section-title">最近添加</div><button class="text-btn" id="goAll">查看全部 ›</button></div>
+      <div id="recentItems" class="item-list"></div>
+      <button class="primary add-wide" id="addHome">＋ 添加一件物品</button>
+      <p class="footnote">计算规则：购买当天算第 1 天；正在使用的物品计算至今天；填写结束日期后，陪伴天数固定为购买日至结束日（含首尾两天）。</p>
+    </section>
+
+    <section class="view" id="view-list">
+      <div class="section-head" style="margin-top:8px"><div><div class="section-title">我的物品</div><div class="section-note" id="listSub">按物品查看陪伴成本</div></div><button class="primary" id="addList" style="padding:10px 13px;font-size:13px">＋ 添加</button></div>
+      <div class="toolbar"><input class="search" id="searchInput" placeholder="搜索物品名称或备注" autocomplete="off"><select class="search" id="sortSelect" style="max-width:122px;flex:0 0 122px"><option value="new">最近添加</option><option value="daily-desc">每日成本高→低</option><option value="daily-asc">每日成本低→高</option><option value="days-desc">陪伴时间长→短</option><option value="price-desc">价格高→低</option></select></div>
+      <div class="filter-row" id="filters"><button class="filter selected" data-filter="all">全部</button><button class="filter" data-filter="active">正在使用</button><button class="filter" data-filter="ended">已结束</button></div>
+      <div id="allItems" class="item-list"></div>
+    </section>
+
+    <section class="view" id="view-stats">
+      <div class="section-head" style="margin-top:8px"><div><div class="section-title">陪伴统计</div><div class="section-note">看看你的物品使用情况</div></div></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-label">平均每件物品每日成本</div><div class="stat-value" id="avgDaily">¥0.00</div><div class="stat-small">按全部物品的每日成本计算</div></div>
+        <div class="stat"><div class="stat-label">最长陪伴时间</div><div class="stat-value" id="longestDays">—</div><div class="stat-small" id="longestName">添加物品后显示</div></div>
+      </div>
+      <div class="section-head"><div class="section-title">每日成本排行</div><div class="section-note">按单件物品计算</div></div>
+      <div class="panel" id="dailyRanking"></div>
+      <div class="section-head"><div class="section-title">购买金额分类</div><div class="section-note">按购买价格统计</div></div>
+      <div class="panel" id="categoryStats"></div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav"><div class="nav-inner">
+  <button class="nav-btn active" data-view="home"><span class="ico">⌂</span><span>总览</span></button>
+  <button class="nav-btn" data-view="list"><span class="ico">▤</span><span>物品</span></button>
+  <button class="nav-btn" data-view="stats"><span class="ico">▥</span><span>统计</span></button>
+</div></nav>
+
+<div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+ <div class="modal">
+  <div class="modal-head"><div class="modal-title" id="formTitle">添加物品</div><button class="close" id="closeModal" aria-label="关闭">×</button></div>
+  <form id="itemForm">
+   <input type="hidden" id="itemId">
+   <div class="field"><label for="itemName">物品名称 *</label><input id="itemName" maxlength="40" placeholder="例如：手机、笔记本电脑" required></div>
+   <div class="form-grid">
+    <div class="field"><label for="itemPrice">购买价格（元）*</label><input id="itemPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如：8999" required></div>
+    <div class="field"><label for="itemCategory">物品分类</label><select id="itemCategory"><option>数码产品</option><option>交通出行</option><option>家居生活</option><option>服饰配件</option><option>运动户外</option><option>学习办公</option><option>其他</option></select></div>
+   </div>
+   <div class="field"><label for="purchaseDate">购买日期 *</label><input id="purchaseDate" type="date" required><div class="hint">从购买日期开始计算陪伴天数，购买当天计为第 1 天。</div></div>
+   <div class="field end-field"><label for="endDate">结束使用日期（选填）</label><input id="endDate" type="date"><div class="hint">物品停止使用时填写。结束日期计入陪伴天数，之后天数不再增长。留空表示仍在使用。</div></div>
+   <div class="field"><label>物品照片（选填）</label><div class="photo-upload"><div class="photo-preview" id="photoPreview">＋</div><div><label class="file-label">选择照片<input id="photoFile" type="file" accept="image/*"></label><button class="text-btn hidden" id="removePhoto" type="button">移除照片</button><div class="hint">照片会压缩后保存在本机。</div></div></div></div>
+   <div class="field"><label for="itemNotes">备注（选填）</label><textarea id="itemNotes" maxlength="300" placeholder="例如：日常通勤使用、购买渠道等"></textarea></div>
+   <div class="form-actions"><button class="secondary" type="button" id="cancelForm">取消</button><button class="primary" type="submit" id="saveItem">保存物品</button></div>
+  </form>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+ <div class="modal">
+  <div class="modal-head"><div class="modal-title" id="settingsTitle">数据与设置</div><button class="close" id="closeSettings" aria-label="关闭">×</button></div>
+  <div class="backup-card"><div class="backup-icon">⇩</div><div class="backup-copy"><b>备份数据</b><span>导出全部物品信息和照片，保存为 JSON 文件。</span></div><button class="secondary" id="exportBtn">导出</button></div>
+  <div class="backup-card"><div class="backup-icon">⇧</div><div class="backup-copy"><b>恢复数据</b><span>导入之前导出的备份文件，恢复物品记录。</span></div><label class="secondary" style="white-space:nowrap">选择文件<input id="importFile" type="file" accept=".json,application/json" hidden></label></div>
+  <div class="backup-card"><div class="backup-icon">▧</div><div class="backup-copy"><b>数据保存位置</b><span>保存在当前浏览器和设备中，不会自动同步到其他手机或用户。</span></div></div>
+  <div class="backup-card"><div class="backup-icon">ⓘ</div><div class="backup-copy"><b>计算说明</b><span>每日成本 = 购买价格 ÷ 陪伴天数。月成本和年成本按每日成本分别乘以 30 天、365 天估算。</span></div></div>
+  <p class="footnote">重要提醒：清除浏览器网站数据、卸载或重置设备可能导致本地记录丢失。建议定期导出备份。把网页链接分享给别人，不会把你的本地数据分享给对方。</p>
+  <div class="danger-zone"><button class="text-btn" id="clearAll" style="color:var(--danger)">删除本机全部记录</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const DB_NAME='companion-ledger-db-v1', STORE='items';
+let db=null, items=[], activeFilter='all', currentPhoto=null, toastTimer=null;
+const $=id=>document.getElementById(id);
+const categories=['数码产品','交通出行','家居生活','服饰配件','运动户外','学习办公','其他'];
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function tx(mode,action){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,mode),s=t.objectStore(STORE);let req;try{req=action(s);}catch(e){reject(e);return;}t.oncomplete=()=>resolve(req?req.result:undefined);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||new Error('数据库操作失败'));});}
+const getAll=()=>tx('readonly',s=>s.getAll());
+const putItem=item=>tx('readwrite',s=>s.put(item));
+const deleteItem=id=>tx('readwrite',s=>s.delete(id));
+const clearItems=()=>tx('readwrite',s=>s.clear());
+function localDate(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;}
+function parseDate(s){if(!s)return null;const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d);}
+function daysFor(item){const end=item.endDate||localDate();const span=Math.floor((parseDate(end)-parseDate(item.purchaseDate))/86400000)+1;return Math.max(1,span);}
+function daily(item){return Number(item.price)/daysFor(item);}
+function money(n,decimals=2){return '¥'+Number(n||0).toLocaleString('zh-CN',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});}
+function money0(n){return '¥'+Number(n||0).toLocaleString('zh-CN',{maximumFractionDigits:0});}
+function escapeHTML(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showToast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);}
+function itemCard(item,withActions=true){const days=daysFor(item),cost=daily(item),pic=item.photo?`<img src="${item.photo}" alt="">`:'◇';const isEnded=!!item.endDate;return `<article class="item"><div class="photo">${pic}</div><div class="item-main"><div class="item-topline"><div class="item-name">${escapeHTML(item.name)}</div><span class="status ${isEnded?'ended':''}">${isEnded?'已结束':'使用中'}</span></div><div class="item-meta">${money(Number(item.price),2)} · ${escapeHTML(item.purchaseDate)} 购买 · ${days} 天</div><div class="item-bottom"><span class="cost">${money(cost,2)}</span><span class="cost-label">/ 天</span><span class="cost-label">· 约 ${money(cost*30,2)}/月</span></div></div>${withActions?`<div class="item-actions"><button class="mini" data-edit="${item.id}">编辑</button><button class="mini danger" data-delete="${item.id}">删除</button></div>`:''}</article>`;}
+function emptyState(title,copy,button=true){return `<div class="empty"><div class="empty-icon">⌁</div><div class="empty-title">${title}</div><div class="empty-copy">${copy}</div>${button?'<button class="primary" data-empty-add>＋ 添加第一件物品</button>':''}</div>`;}
+function render(){const count=items.length,active=items.filter(x=>!x.endDate),ended=items.filter(x=>!!x.endDate),spent=items.reduce((a,x)=>a+Number(x.price),0),activeDaily=active.reduce((a,x)=>a+daily(x),0);$('activeDaily').textContent=money(activeDaily,2);$('heroFoot').textContent=active.length?`${active.length} 件物品正在陪伴你，每天合计约 ${money(activeDaily,2)}。`:'添加第一件物品，开始记录它的陪伴。';$('totalCount').textContent=count+' 件';$('countFoot').textContent=`正在使用 ${active.length} 件 · 已结束 ${ended.length} 件`;$('totalSpent').textContent=money0(spent);$('activeCount').textContent=active.length+' 件';$('endedCount').textContent=ended.length+' 件';
+ const recent=[...items].sort((a,b)=>b.createdAt-a.createdAt).slice(0,3);$('recentItems').innerHTML=recent.length?recent.map(x=>itemCard(x,false)).join(''):emptyState('还没有物品记录','把你买过、正在使用的物品添加进来，看看它每天的陪伴成本。',false);
+ $('listSub').textContent=`共 ${count} 件 · 正在使用 ${active.length} 件`;renderList();renderStats();}
+function renderList(){const q=$('searchInput').value.trim().toLowerCase(),sort=$('sortSelect').value;let list=items.filter(x=>activeFilter==='all'||(activeFilter==='active'?!x.endDate:!!x.endDate)).filter(x=>(x.name+' '+(x.notes||'')+' '+x.category).toLowerCase().includes(q));list.sort((a,b)=>{switch(sort){case'daily-desc':return daily(b)-daily(a);case'daily-asc':return daily(a)-daily(b);case'days-desc':return daysFor(b)-daysFor(a);case'price-desc':return Number(b.price)-Number(a.price);default:return b.createdAt-a.createdAt;}});$('allItems').innerHTML=list.length?list.map(x=>itemCard(x,true)).join(''):emptyState(items.length?'没有找到符合条件的物品':'还没有添加物品',items.length?'试试更换关键词或筛选条件。':'添加一件物品，记录它陪伴你的时间和每天成本。',!items.length);}
+function renderStats(){if(!items.length){$('avgDaily').textContent=money(0);$('longestDays').textContent='—';$('longestName').textContent='添加物品后显示';$('dailyRanking').innerHTML='<div class="section-note">添加物品后，这里会显示每日成本排行。</div>';$('categoryStats').innerHTML='<div class="section-note">添加物品后，这里会显示分类购买金额。</div>';return;}const totalDaily=items.reduce((a,x)=>a+daily(x),0);$('avgDaily').textContent=money(totalDaily/items.length,2);const longest=[...items].sort((a,b)=>daysFor(b)-daysFor(a))[0];$('longestDays').textContent=daysFor(longest)+' 天';$('longestName').textContent=longest.name;
+ const rank=[...items].sort((a,b)=>daily(b)-daily(a)).slice(0,5);$('dailyRanking').innerHTML=rank.map((x,i)=>`<div class="rank-row"><div class="rank-num">${i+1}</div><div class="rank-text"><div class="rank-name">${escapeHTML(x.name)}</div><div class="rank-sub">${daysFor(x)} 天 · ${x.endDate?'已结束':'正在使用'}</div></div><div class="rank-cost">${money(daily(x),2)}/天</div></div>`).join('');
+ const totals={};items.forEach(x=>totals[x.category||'其他']=(totals[x.category||'其他']||0)+Number(x.price));const cats=Object.entries(totals).sort((a,b)=>b[1]-a[1]);const max=cats[0][1]||1;$('categoryStats').innerHTML=cats.map(([name,val])=>`<div class="category-line"><div class="category-name">${escapeHTML(name)}</div><div class="bar-wrap"><div class="bar" style="width:${Math.max(2,val/max*100)}%"></div></div><div class="category-amount">${money0(val)}</div></div>`).join('');}
+function switchView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='list')renderList();}
+function resetForm(){ $('itemForm').reset();$('itemId').value='';$('purchaseDate').value=localDate();$('endDate').value='';$('photoPreview').innerHTML='＋';$('removePhoto').classList.add('hidden');currentPhoto=null;$('formTitle').textContent='添加物品';$('saveItem').textContent='保存物品';}
+function openForm(item=null){resetForm();if(item){$('formTitle').textContent='编辑物品';$('saveItem').textContent='保存修改';$('itemId').value=item.id;$('itemName').value=item.name;$('itemPrice').value=item.price;$('itemCategory').value=item.category||'其他';$('purchaseDate').value=item.purchaseDate;$('endDate').value=item.endDate||'';$('itemNotes').value=item.notes||'';currentPhoto=item.photo||null;if(currentPhoto){$('photoPreview').innerHTML=`<img src="${currentPhoto}" alt="">`;$('removePhoto').classList.remove('hidden');}}$('itemModal').classList.add('show');setTimeout(()=>$('itemName').focus({preventScroll:true}),180);}
+function closeForm(){$('itemModal').classList.remove('show');}
+async function compressImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error('照片读取失败'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('无法识别这张照片'));img.onload=()=>{const max=600,scale=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*scale),h=Math.round(img.height*scale),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);let data=canvas.toDataURL('image/jpeg',.78);if(data.length>650000)data=canvas.toDataURL('image/jpeg',.58);resolve(data);};img.src=reader.result;};reader.readAsDataURL(file);});}
+$('photoFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){showToast('请选择图片文件');return;}try{currentPhoto=await compressImage(f);$('photoPreview').innerHTML=`<img src="${currentPhoto}" alt="">`;$('removePhoto').classList.remove('hidden');}catch(err){showToast(err.message||'照片处理失败');}e.target.value='';});
+$('removePhoto').addEventListener('click',()=>{currentPhoto=null;$('photoPreview').innerHTML='＋';$('removePhoto').classList.add('hidden');});
+$('itemForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('itemName').value.trim(),price=Number($('itemPrice').value),purchaseDate=$('purchaseDate').value,endDate=$('endDate').value;if(!name){showToast('请填写物品名称');return;}if(!Number.isFinite(price)||price<0){showToast('请填写有效的购买价格');return;}const today=localDate();if(!purchaseDate||purchaseDate>today){showToast('购买日期不能晚于今天');return;}if(endDate&&(endDate<purchaseDate||endDate>today)){showToast('结束日期应在购买日期和今天之间');return;}const id=$('itemId').value||('item_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),old=items.find(x=>x.id===id);const item={id,name,price,category:$('itemCategory').value,purchaseDate,endDate,photo:currentPhoto,notes:$('itemNotes').value.trim(),createdAt:old?old.createdAt:Date.now()};try{await putItem(item);await refresh();closeForm();showToast(old?'修改已保存':'物品已添加');}catch(err){console.error(err);showToast('保存失败，请检查设备存储空间');}});
+async function refresh(){items=await getAll();items.sort((a,b)=>b.createdAt-a.createdAt);render();}
+document.addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]');if(edit){const item=items.find(x=>x.id===edit.dataset.edit);if(item)openForm(item);return;}const del=e.target.closest('[data-delete]');if(del){const item=items.find(x=>x.id===del.dataset.delete);if(item&&confirm(`确定删除“${item.name}”吗？删除后无法自动恢复。`)){await deleteItem(item.id);await refresh();showToast('已删除');}return;}if(e.target.closest('[data-empty-add]'))openForm();});
+$('closeModal').onclick=closeForm;$('cancelForm').onclick=closeForm;$('itemModal').addEventListener('click',e=>{if(e.target===$('itemModal'))closeForm();});
+$('addHome').onclick=()=>openForm();$('addList').onclick=()=>openForm();$('goAll').onclick=()=>switchView('list');$('settingsBtn').onclick=()=>$('settingsModal').classList.add('show');$('closeSettings').onclick=()=>$('settingsModal').classList.remove('show');$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))$('settingsModal').classList.remove('show');});
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));$('searchInput').addEventListener('input',renderList);$('sortSelect').addEventListener('change',renderList);$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('selected',x===b));renderList();});
+$('exportBtn').onclick=()=>{const payload={app:'物品陪伴账本',version:1,exportedAt:new Date().toISOString(),items};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`物品陪伴账本备份-${localDate()}.json`;a.click();URL.revokeObjectURL(url);showToast('备份文件已导出');};
+$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.items))throw new Error('文件格式不正确');const normalized=data.items.map(x=>{if(!x.name||!x.purchaseDate||!Number.isFinite(Number(x.price)))throw new Error('备份中包含无效记录');return {id:String(x.id||('item_'+Date.now()+Math.random())),name:String(x.name),price:Number(x.price),category:categories.includes(x.category)?x.category:'其他',purchaseDate:String(x.purchaseDate),endDate:x.endDate?String(x.endDate):'',photo:typeof x.photo==='string'?x.photo:null,notes:String(x.notes||''),createdAt:Number(x.createdAt)||Date.now()};});if(!confirm(`备份中有 ${normalized.length} 件物品。恢复将替换本机当前所有记录，是否继续？`))return;await clearItems();for(const x of normalized)await putItem(x);await refresh();$('settingsModal').classList.remove('show');showToast('数据恢复成功');}catch(err){alert(err.message||'无法读取备份文件');}finally{e.target.value='';}});
+$('clearAll').onclick=async()=>{if(!items.length){showToast('当前没有记录');return;}if(confirm('确定删除本机全部物品记录吗？建议先导出备份。此操作无法撤销。')&&confirm('请再次确认：删除后本机记录将全部清空。')){await clearItems();await refresh();$('settingsModal').classList.remove('show');showToast('本机记录已清空');}};
+(async()=>{try{db=await openDB();await refresh();}catch(err){console.error(err);alert('本机数据存储暂不可用。请使用最新版 Safari 或 Chrome 打开网页。');}})();
+})();
+</script>
+</body>
+</html>
